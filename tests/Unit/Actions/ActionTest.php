@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Facades\File;
 use HarryM\DomainSupport\Actions\AbstractAction;
 use HarryM\DomainSupport\Actions\AbstractAsyncAction;
 use Illuminate\Bus\Queueable;
@@ -188,7 +189,7 @@ describe('AbstractAsyncAction', function (): void {
                 ->toBe('test data');
 
             // Cleanup
-            unlink(storage_path('test_async_executed.txt'));
+            File::delete(storage_path('test_async_executed.txt'));
         });
 
         it('can handle exceptions in async action', function (): void {

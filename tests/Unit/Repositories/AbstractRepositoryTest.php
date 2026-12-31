@@ -449,12 +449,12 @@ describe('Criteria integration', function (): void {
             'search' => 'doe',
         ]);
 
-        expect(fn () => new TestRepository($criteria))
+        expect(fn (): \TestRepository => new TestRepository($criteria))
             ->toThrow(UnmappedCriteriaException::class);
     });
 
     it('silently ignores unmapped criteria properties outside local/testing', function (): void {
-        app()->detectEnvironment(fn () => 'production');
+        app()->detectEnvironment(fn (): string => 'production');
 
         try {
             $criteria = new TestCriteria([
@@ -467,7 +467,7 @@ describe('Criteria integration', function (): void {
 
             expect($results)->toHaveCount(1);
         } finally {
-            app()->detectEnvironment(fn () => 'testing');
+            app()->detectEnvironment(fn (): string => 'testing');
         }
     });
 });

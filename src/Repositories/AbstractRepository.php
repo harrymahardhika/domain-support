@@ -385,9 +385,7 @@ abstract class AbstractRepository
                 }
 
                 if (! method_exists($this, $key)) {
-                    if (function_exists('app') && app()->environment('local', 'testing')) {
-                        throw new UnmappedCriteriaException($key, static::class);
-                    }
+                    throw_if(function_exists('app') && app()->environment('local', 'testing'), UnmappedCriteriaException::class, $key, static::class);
 
                     continue;
                 }
